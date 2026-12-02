@@ -252,10 +252,10 @@ ul { margin: 0 0 16px; padding-left: 24px; }
 }
 /* Shown only while the pointer is over the video (or the button has keyboard focus). Touch screens have no hover,
    so there it stays visible. */
-.clip.mm:hover .sound, .sound:focus-visible { opacity: 1; transform: none; }
+.clip.mm:hover .sound, .clip.has-sound:hover .sound, .sound:focus-visible { opacity: 1; transform: none; }
 @media (hover: none) { .sound { opacity: 1; transform: none; } }
-.clip.mm .sound:hover { transform: scale(1.04); background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .5)); }
-.clip.mm .sound:active { transform: scale(.94); }
+.clip.mm .sound:hover, .clip.has-sound .sound:hover { transform: scale(1.04); background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .5)); }
+.clip.mm .sound:active, .clip.has-sound .sound:active { transform: scale(.94); }
 .sound:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
 .sound svg { width: 15px; height: 15px; flex: none; }
 .sound .waves { transition: opacity .25s ease; }
@@ -685,8 +685,11 @@ html.show-grid .grid-overlay, html.show-grid .grid-info, html.show-grid .grid-ro
 
 /* ---------- Think independently with AI: page-specific parts, all on the shared tokens and spacing above ---------- */
 /* "through gameplay" is wider than the 566px title box: keep it on one line (phones may still wrap it). */
-.hero h1 { max-width: none; }
+.hero h1 { max-width: 100%; }   /* no 566px cap, but never wider than the column */
 @media (min-width: 640px) { .hero h1 b { white-space: nowrap; } }
+/* Never let a title line run past the column: --fit (set by script) shrinks the whole title when its widest line
+   would overflow, and below 640px words may wrap as a last resort. */
+.hero h1 { font-size: calc(clamp(26px, 5.6vw, 36px) * var(--fit, 1)); overflow-wrap: anywhere; }
 /* Hero trailer, as on the home page card: Figma UI3 elevation-500 around a lightly rounded frame. */
 .game { border-radius: 8px; overflow: hidden; box-shadow: 0 0 0.5px rgba(0,0,0,.08), 0 2px 5px rgba(0,0,0,.15), 0 3px 12px rgba(0,0,0,.05), 0 10px 24px rgba(0,0,0,.18); }
 .game img, .game video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -717,12 +720,17 @@ html.show-grid .grid-overlay, html.show-grid .grid-info, html.show-grid .grid-ro
 .clip.photo { aspect-ratio: var(--ar); background: #f3f1ef; }
 /* A recording shown on its own, full column width, at its own shape, with the site's 18px corners. */
 .clip.vid { aspect-ratio: var(--ar, 727 / 384); background: #f3f1ef; }
+/* The About trailer carries the game's music: the same sound toggle as the multimodal clip on the other case study. */
+.clip.has-sound { position: relative; }
 /* The demo videos under Solution get a small 8px corner. */
 #solution .clip.vid { border-radius: 8px; }
 .clip.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* Captions under an asset: the 12px label size, in the dim ink; links underlined like body links. */
 .body p.note { margin: 0; font-family: var(--f-reg); font-size: 12px; line-height: 16px; letter-spacing: -0.36px; color: var(--dim); }
 .body p.note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* Links in body copy: the caption treatment, darkening to full ink on hover. */
+.body p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; transition: color .2s ease; }
+.body p a:hover, .body p a:focus-visible { color: var(--ink); }
 .body p.note a:hover { color: var(--ink); }
 /* "How can we… / How might we…": the clay lead-in used for "Opportunity" on the other case study. */
 .body h3.strong.hmw { color: var(--clay); }   /* the clay lead-in, as "Opportunity" on the first case study */
@@ -798,7 +806,7 @@ html.show-grid .grid-overlay, html.show-grid .grid-info, html.show-grid .grid-ro
     <div class="rv">
       <p class="label">Overview</p>
       <h2>Challenging perception and problem-solving through gameplay</h2>
-      <p>I worked as a UX researcher and software engineer on Shifting Perspectives, shaping ideation, user experience, and development.</p>
+      <p>I worked as a UX researcher and software engineer on Shifting Perspectives, shaping ideation, user experience, and development. View the <a href="https://gameteam7.itch.io/shifting-perspective" target="_blank" rel="noopener">project</a> and watch the <a href="https://www.youtube.com/watch?v=39PdfR8EqRE" target="_blank" rel="noopener">trailer</a>!</p>
     </div>
     <div class="clip photo rv" style="--ar:1600/896"><img src="img/sp/castle.jpg" alt="The game's hooded hero stands in front of a stone castle at dusk, surrounded by hills" loading="lazy"></div>
   </section>
@@ -810,7 +818,7 @@ html.show-grid .grid-overlay, html.show-grid .grid-info, html.show-grid .grid-ro
       <p class="label">About</p>
       <h2>Shifting Perspectives</h2>
     </div>
-    <div class="clip vid rv" style="--ar:1600/896"><video src="img/sp/trailer.mp4" poster="img/sp/trailer-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Shifting Perspectives trailer: the hero explores the rotating castle interior and is guided by a fairy companion"></video></div>
+    <div class="clip vid has-sound rv" style="--ar:1600/896"><video id="trailer-video" src="img/sp/trailer.mp4" poster="img/sp/trailer-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Shifting Perspectives trailer: the hero explores the rotating castle interior and is guided by a fairy companion"></video><button class="sound" type="button" aria-pressed="false" aria-controls="trailer-video" aria-label="Turn sound on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2h2.2L8 3.5v9L4.7 9.8H2.5z" fill="currentColor" stroke-width="1"/><path class="waves" d="M10.6 5.6a3.4 3.4 0 0 1 0 4.8M12.4 3.9a5.8 5.8 0 0 1 0 8.2"/><path class="cross" d="M10.6 6.2l3.6 3.6M14.2 6.2l-3.6 3.6"/></svg></button></div>
     <p class="rv">A 3D narrative game that uses depth perception and level rotation to challenge players with perspective-based puzzles. By manipulating camera angles and world orientation, players uncover hidden paths and solve puzzles to escape the castle.</p>
   </section>
 
@@ -1330,6 +1338,55 @@ document.querySelectorAll('a.blob[href="#"]').forEach(function (a) { a.addEventL
 </script>
 <script src="spacing.js?v=2"></script>
 <script src="no-grain.js"></script>
+<script>
+/* Title fit: measure each line of the hero title at its natural size and, if the widest one is wider than the
+   title box, scale the title down just enough. Runs on load, when the fonts arrive and on every resize. */
+(function () {
+  var h = document.querySelector(".hero h1"); if (!h) return;
+  function fit() {
+    h.style.setProperty("--fit", "1");
+    var col = h.parentElement, cs = getComputedStyle(col), frame = col.querySelector(".gframe");
+    var avail = frame ? frame.getBoundingClientRect().width : col.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var oneLine = matchMedia("(min-width: 640px)").matches, b = h.querySelector("b"), widest = 0;
+    var lines = [[h, h.textContent.replace(b ? b.textContent : "", "")], [b, b ? b.textContent : ""]];
+    lines.forEach(function (l) {
+      var text = l[1].replace(/\s+/g, " ").trim(); if (!l[0] || !text) return;
+      // From 640px each line stays whole; on phones the words may wrap, so only the longest word has to fit.
+      (oneLine ? [text] : text.split(" ")).forEach(function (piece) {
+        var probe = document.createElement("span");
+        probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;";
+        probe.textContent = piece; l[0].appendChild(probe);
+        widest = Math.max(widest, probe.getBoundingClientRect().width);
+        probe.remove();
+      });
+    });
+    if (avail > 0 && widest > avail - 2) h.style.setProperty("--fit", ((avail - 2) / widest).toFixed(4));
+  }
+  fit(); addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
+<script>
+/* Sound toggle for the About trailer. Turning sound on starts the trailer from the top so the music opens properly;
+   keep-playing.js leaves a video marked data-sound="on" unmuted when it restarts it. */
+(function () {
+  var v = document.getElementById("trailer-video"), b = v && v.parentElement.querySelector(".sound");
+  if (!b) return;
+  function show() {
+    var on = !v.muted;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.setAttribute("aria-label", on ? "Mute sound" : "Turn sound on");
+  }
+  b.addEventListener("click", function () {
+    if (v.muted) {
+      v.dataset.sound = "on"; v.muted = false; v.currentTime = 0;
+      var p = v.play(); if (p && p.catch) p.catch(function () { v.muted = true; v.dataset.sound = "off"; });
+    } else { v.muted = true; v.dataset.sound = "off"; }
+  });
+  v.addEventListener("volumechange", show);
+  show();
+})();
+</script>
 <script src="keep-playing.js"></script>
 </body>
 </html>
