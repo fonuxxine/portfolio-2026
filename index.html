@@ -7,7 +7,8 @@
 try {
   var nav = (performance.getEntriesByType("navigation")[0] || {}).type;
   if (nav === "back_forward") sessionStorage.removeItem("samirad-page");
-  else if (sessionStorage.getItem("samirad-page") === "context-cards") location.replace("context-cards.html");
+  else { var open = sessionStorage.getItem("samirad-page");
+    if (open === "context-cards" || open === "think-independently" || open === "shifting-perspectives") location.replace(open + ".html"); }
 } catch (e) {}
 /* Hide the case study images from the very first paint, so nothing shows before their wipe runs
    (skipped for reduced motion or browsers without IntersectionObserver: they just show the images). */
@@ -452,8 +453,8 @@ main { position: relative; }
 
   <article class="project">
     <p class="eyebrow">CONCEPT 2026</p>
-    <h2>Think independently <b>with AI</b></h2>
-    <div class="gframe"><a class="slide" href="#" data-bg="sky" aria-label="Think independently with AI: project">
+    <h2><a class="title-link" href="think-independently.html">Think independently <b>with AI</b></a></h2>
+    <div class="gframe"><a class="slide" href="think-independently.html" data-bg="sky" aria-label="Think independently with AI: project">
       <canvas></canvas>
       <div class="layer">
         <div class="at win rounded lift l1" style="--x:73;--y:68;--w:727;--h:384"><img src="img/window-a.png" alt=""></div>
@@ -465,8 +466,8 @@ main { position: relative; }
 
   <article class="project">
     <p class="eyebrow">SHIPPED 2024</p>
-    <h2>Challenge perception <b>through gameplay</b></h2>
-    <div class="gframe"><a class="slide" href="#" data-bg="ember" aria-label="Challenge perception through gameplay: project">
+    <h2><a class="title-link" href="shifting-perspectives.html">Challenge perception <b>through gameplay</b></a></h2>
+    <div class="gframe"><a class="slide" href="shifting-perspectives.html" data-bg="ember" aria-label="Challenge perception through gameplay: project">
       <canvas></canvas>
       <div class="layer">
         <div class="at game lift l3" style="--x:99;--y:89;--w:647;--h:362"><video src="img/game.mp4" poster="img/game-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Shifting Perspective trailer"></video></div>
@@ -845,7 +846,7 @@ document.querySelectorAll(".slide").forEach(function (slide, i) {
     if ((e.key === "g" || e.key === "G") && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) root.classList.toggle("show-grid");
   });
 })();
-document.querySelectorAll('a[href="context-cards.html"]').forEach(function (a) {
+document.querySelectorAll('a[href="context-cards.html"], a[href="think-independently.html"], a[href="shifting-perspectives.html"]').forEach(function (a) {
   a.addEventListener("click", function (e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // new-tab clicks open as usual
     e.preventDefault(); document.documentElement.classList.add("leaving");
