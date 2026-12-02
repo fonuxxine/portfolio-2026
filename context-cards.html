@@ -256,7 +256,7 @@ ul { margin: 0 0 16px; padding-left: 24px; }
 @media (hover: none) { .sound { opacity: 1; transform: none; } }
 .clip.mm .sound:hover { transform: scale(1.04); background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .5)); }
 .clip.mm .sound:active { transform: scale(.94); }
-.sound:focus-visible { outline: 2px solid var(--clay); outline-offset: 2px; }
+.sound:focus, .sound:focus-visible { outline: none; }   /* no ring around the button, even for keyboard focus */
 .sound svg { width: 15px; height: 15px; flex: none; }
 .sound .waves { transition: opacity .25s ease; }
 .sound .cross { opacity: 0; transition: opacity .25s ease; }
