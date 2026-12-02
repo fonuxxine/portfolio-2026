@@ -725,9 +725,7 @@ html.show-grid .grid-overlay, html.show-grid .grid-info, html.show-grid .grid-ro
 .body p.note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .body p.note a:hover { color: var(--ink); }
 /* "How can we… / How might we…": the clay lead-in used for "Opportunity" on the other case study. */
-.body h3.strong.hmw { color: var(--clay); }
-/* Jump difficulty follows Rotation controls with no rule between them (its rule sits above "How might we"), so the section opens 80px below, like a major subsection. */
-#jump { margin-top: 80px; }   /* the clay lead-in, as "Opportunity" on the first case study */
+.body h3.strong.hmw { color: var(--clay); }   /* the clay lead-in, as "Opportunity" on the first case study */
 /* Titles that open with a question: the question in the dim ink, the answer in full ink. */
 .lead-q { color: var(--dim); }
 /* A closing statement after an asset, set as a title, one subsection gap below it. */
@@ -848,6 +846,8 @@ html.show-grid .grid-overlay, html.show-grid .grid-info, html.show-grid .grid-ro
     <div class="clip vid rv" style="--ar:1600/776"><video src="img/sp/feedback.mp4" poster="img/sp/feedback-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Inside the castle, the player tries a rotation: the world responds to the key straight away and only turns once the key is pressed past its threshold"></video></div>
   </section>
 
+  <hr class="rule">
+
   <section id="jump">
     <div class="rv">
       <p class="label">Jump difficulty</p>
@@ -855,7 +855,6 @@ html.show-grid .grid-overlay, html.show-grid .grid-info, html.show-grid .grid-ro
       <p>Playtesting showed that players struggled most when climbing into the interior level, frequently failing at the last stair block.</p>
     </div>
     <div class="clip vid rv" style="--ar:1600/776"><video src="img/sp/jump.mp4" poster="img/sp/jump-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="The hero climbs the stone stair blocks into the castle interior and misses the last jump"></video></div>
-    <hr class="rule">
     <div class="rv">
       <h3 class="strong hmw">How might we…</h3>
       <h2>make platform navigation more intuitive and forgiving?</h2>
