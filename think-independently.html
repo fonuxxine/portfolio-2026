@@ -78,63 +78,10 @@ html.leaving .page { opacity: 0; transform: translateY(-8px); transition: opacit
 .back:hover { color: var(--ink); }
 .back:hover::before { width: 18px; opacity: 1; }
 .blob { position: fixed; z-index: 50; right: calc(max(var(--margin), env(safe-area-inset-right, 0px)) / var(--k, 1)); top: calc(38px / var(--k, 1)); width: 42px; height: 42px; padding: 1.5px 0 1.6px 2.1px; }
-.blob img { width: 39.6px; height: 38.7px; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
-.blob:hover img { transform: scale(1.08); }
+.blob img { display: block; width: 39.6px; height: 38.7px; }
 /* Everything below is the home page's blob, so it looks and behaves the same here. */
-/* Invisible hit area: 32px of extra hover and tap room on every side of the blob, at every size
-   (divided by k because the blob itself is scaled by k). */
-.blob::before { content: ""; position: absolute; inset: calc(-32px / var(--k, 1)); border-radius: 50%; }
 /* Same size as on the home page: there the blob shrinks with the type by a factor k (see the script). */
 .blob { zoom: var(--k, 1); }
-.blob .tip { zoom: calc(1 / var(--k, 1)); }
-/* Hover tooltip: a small pane of the same frosted glass as the slide frames, ink type in the wide cut,
-   with the shortcut in a clay-tinted key. It drops in from the blob, anchored to the right edge so it never runs off screen. */
-.tip {
-  position: absolute; top: calc(100% + 12px); right: -6px; z-index: 5; display: flex; align-items: center; gap: 8px;
-  padding: 6.5px 6.5px 6.5px 13.5px; border-radius: 999px; white-space: nowrap; pointer-events: none;   /* +0.5px each side for the removed outline */
-  /* Glass: a thin, top-lit white wash over a strong blur, so whatever sits behind shows through softened,
-     a bright rim along the top edge and a fainter one along the bottom, plus Figma UI3 light/elevation-100. */
-  /* Coloured glass: a faint clay tint (the blob's own colour, ~8–12%) under the top-lit white wash,
-     a white top rim and a bottom rim warmed toward clay, like light passing through tinted glass. No white outline. */
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.10)),
-    linear-gradient(180deg, rgba(201, 105, 90, 0.08), rgba(201, 105, 90, 0.12));
-  border: 0;
-  -webkit-backdrop-filter: blur(16px) saturate(1.7) brightness(1.04); backdrop-filter: blur(16px) saturate(1.7) brightness(1.04);
-  box-shadow: 0 0 0.5px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.15);
-  font-family: var(--f-wide); font-weight: 600; font-stretch: 112%; font-size: 13px; line-height: 1; letter-spacing: -0.02em; color: var(--ink);
-  opacity: 0; transform: translateY(-4px) scale(.96); transform-origin: top right;
-  transition: opacity .16s ease, transform .3s cubic-bezier(.34, 1.4, .64, 1);
-}
-/* The rim light: a white highlight and a pink one on opposite sides of a 1px ring, running around the pill
-   (one lap every 4s) while the tooltip is showing. Reduced motion keeps them still: white on top, pink below. */
-@property --tip-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.tip::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: conic-gradient(from var(--tip-a),
-    rgba(255, 255, 255, 0.95) 0deg, rgba(255, 255, 255, 0) 70deg,
-    rgba(217, 150, 140, 0) 110deg, rgba(217, 150, 140, 0.6) 180deg, rgba(217, 150, 140, 0) 250deg,
-    rgba(255, 255, 255, 0) 290deg, rgba(255, 255, 255, 0.95) 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: tip-run 4s linear infinite; animation-play-state: paused;
-}
-.blob:hover .tip::before, .blob:focus-visible .tip::before { animation-play-state: running; }
-@keyframes tip-run { to { --tip-a: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .tip::before { animation: none; } }
-.tip kbd {
-  font-family: var(--f-semi); font-weight: 600; font-size: 11px; line-height: 1; letter-spacing: .04em; color: var(--clay);
-  background: rgba(201, 105, 90, 0.16); border: 0.5px solid rgba(201, 105, 90, 0.34); border-radius: 999px; padding: 4px 8px;
-}
-.blob:hover .tip, .blob:focus-visible .tip { opacity: 1; transform: none; transition-delay: .08s; }
-@media (prefers-reduced-motion: reduce) { .tip { transform: none; transition: opacity .16s ease; } }
-/* Live blob: a canvas the size of the logo plus 16px each side for its glow, centred on the img so both
-   scale about the same point. Once it mounts it replaces the img; on hover the middle warms to yellow and rolls like sound. */
-.blob canvas { position: absolute; left: -13.9px; top: -14.5px; width: 71.6px; height: 70.7px; pointer-events: none; opacity: 0;
-  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
-.blob.live canvas { opacity: 1; }
-.blob.live img { visibility: hidden; }
-.blob:hover canvas, .blob:focus-visible canvas { transform: scale(1.08); }
 
 /* ---------- Layout grid: the home page's grid ----------
    16 / 20 / 24 columns on large screens, 8 and 4 below, same gutters, margins and breakpoints as the home page
@@ -238,7 +185,7 @@ ul { margin: 0 0 16px; padding-left: 24px; }
 .clip video { width: 100%; height: 100%; object-fit: cover; }
 /* The stitched multimodal video is itself a Figma frame (846 x 554, purple card with grain), so the clip takes that shape and colour. */
 .clip.mm { position: relative; aspect-ratio: 846 / 554; background: #cfcbfb; border: 1px solid #bab7d6; }
-/* Sound toggle on the multimodal video: a small pane of the same frosted glass as the blob's tooltip,
+/* Sound toggle on the multimodal video: a small pane of frosted glass,
    bottom right. The film line and the lyric are the point of the clip, so it is the one video you can hear. */
 .sound {
   position: absolute; right: 14px; bottom: 14px; z-index: 2; display: grid; place-items: center;
@@ -756,7 +703,7 @@ html.show-grid .grid-overlay, html.show-grid .grid-info, html.show-grid .grid-ro
 <div class="page">
 <header class="bar">
   <a class="back" href="index.html">back</a>
-  <a class="blob" href="#" aria-label="samirad. home" aria-describedby="blob-tip"><img src="img/blob.svg" alt=""><canvas aria-hidden="true"></canvas><span class="tip" id="blob-tip" role="tooltip">Start voice <kbd aria-label="Control Shift V">⌃⇧V</kbd></span></a>
+  <span class="blob" aria-hidden="true"><img src="img/blob.svg" alt=""></span>
 </header>
 
 <div class="hero">
@@ -1170,110 +1117,6 @@ addEventListener("pageshow", function () { document.documentElement.classList.re
   }
   requestAnimationFrame(frame);
 })();
-
-/* Logo blob: on hover the middle of its gradient warms from clay to orange (#FA7330) and rolls like a sound wave,
-   driven by a made-up speech rhythm (settings from Sound Gradient Studio). Leaving glides it back to the
-   still Figma blob, which is exactly what the canvas draws at rest. */
-(function () {
-  if (reduce || !window.Path2D) return;
-  var blob = document.querySelector(".blob"), cv = blob.querySelector("canvas");
-  var ctx = cv.getContext("2d"); if (!ctx) return;
-  var VW = 39.5954, VH = 38.7258, PAD = 16, TAU = Math.PI * 2;
-  var shape = new Path2D("M0.174493 9.09145C-0.935372 3.97175 3.41199 -0.679598 8.59492 0.0822227L32.4572 3.58965C36.0024 4.11075 38.6837 7.06684 38.8577 10.6459L39.5865 25.6432C39.7578 29.1688 37.4475 32.3368 34.0382 33.2512L14.5895 38.4676C10.4507 39.5777 6.2247 37.0005 5.31684 32.8126L0.174493 9.09145Z");
-  var S = { amp: .11, freq: 1.3, speed: .55, idle: .45, depth: .5, center: .46, width: .02, react: .22, lift: .02, heat: .22, drift: .03, smooth: .3, glow: .3, rim: .15 };
-  var TOP = [201, 105, 90], REST = [137, 83, 74], YEL = [250, 115, 48], BOT = [74, 62, 62];
-  function mix(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; }
-
-  var OW = 96, OH = Math.round(OW * VH / VW);
-  var off = document.createElement("canvas"); off.width = OW; off.height = OH;
-  var octx = off.getContext("2d"), img = octx.createImageData(OW, OH);
-  var U = new Float32Array(OW), VG = new Float32Array(OH);
-  for (var i = 0; i < OW; i++) U[i] = (i + .5) / OW;
-  for (var j = 0; j < OH; j++) VG[j] = (((j + .5) / OH) * VH + 1.49272) / 42;
-
-  var t = 0, on = 0, hover = false, level = 0, soft = 0, syl = [], next = .12, left = 0, last = 0, raf = 0, hot = YEL;
-  function rand(a, b) { return a + Math.random() * (b - a); }
-  function voice() {
-    if (t >= next) {
-      if (left <= 0) left = Math.round(rand(5, 13));
-      syl.push({ t0: t, amp: rand(.45, 1), dec: rand(.1, .22) });
-      left--; next = t + (left > 0 ? rand(.14, .26) : rand(.45, 1));
-    }
-    var v = 0;
-    for (var k = syl.length - 1; k >= 0; k--) {
-      var s = syl[k], age = t - s.t0, e = age < .035 ? age / .035 : Math.exp(-(age - .035) / s.dec);
-      if (e < .01 && age > .1) { syl.splice(k, 1); continue; }
-      v = Math.max(v, s.amp * e);
-    }
-    return Math.min(1, v);
-  }
-
-  function field() {
-    var mid = mix(REST, YEL, on); hot = mix(mid, [255, 241, 194], .35);
-    var L = soft * on;
-    var c = .408654 + (S.center - .408654) * on + S.drift * Math.sin(t * .6) * on - L * S.lift;   // Figma stop at rest, lower on hover
-    var w = S.width * on + L * S.react * .2;              // 0 at rest: the exact Figma 3-stop gradient
-    var a = Math.max(c - w / 2, .001), b = Math.min(c + w / 2, .999), ph = t * S.speed * TAU;
-    var E = S.amp * (S.idle + (1 - S.idle) * L) * on, reach = .15 + S.depth * .5, hw = w * .5 + .07;
-    var d = img.data, p = 0;
-    for (var j = 0; j < OH; j++) {
-      var vg = VG[j], pz = (vg - c) / reach, prox = Math.exp(-pz * pz) * E, k1 = vg * 4, k2 = vg * 2.5 + 1.3;
-      for (var i = 0; i < OW; i++) {
-        var x = TAU * U[i] * S.freq;
-        var v = vg + prox * (.65 * Math.sin(x - ph + k1) + .35 * Math.sin(x * 1.7 - ph * .6 + k2));
-        v = v < 0 ? 0 : v > 1 ? 1 : v;
-        var r, g, bl, f;
-        if (v < a) { f = v / a; r = TOP[0] + (mid[0] - TOP[0]) * f; g = TOP[1] + (mid[1] - TOP[1]) * f; bl = TOP[2] + (mid[2] - TOP[2]) * f; }
-        else if (v < b) { r = mid[0]; g = mid[1]; bl = mid[2]; }
-        else { f = (v - b) / (1 - b); r = mid[0] + (BOT[0] - mid[0]) * f; g = mid[1] + (BOT[1] - mid[1]) * f; bl = mid[2] + (BOT[2] - mid[2]) * f; }
-        var hz = (v - c) / hw, h = Math.min(1, S.heat * L * Math.exp(-hz * hz));
-        d[p++] = r + (hot[0] - r) * h; d[p++] = g + (hot[1] - g) * h; d[p++] = bl + (hot[2] - bl) * h; d[p++] = 255;
-      }
-    }
-    octx.putImageData(img, 0, 0);
-  }
-
-  function draw() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 3), cw = VW + PAD * 2, ch = VH + PAD * 2;
-    var W = Math.round(cw * dpr), H = Math.round(ch * dpr);
-    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-    var L = soft * on, rgba = function (al) { return "rgba(" + (hot[0] | 0) + "," + (hot[1] | 0) + "," + (hot[2] | 0) + "," + al + ")"; };
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cw, ch); ctx.translate(PAD, PAD);
-    if (on > .01) {
-      ctx.save(); ctx.shadowColor = rgba(Math.min(1, S.glow * (.25 + .75 * L) * on));
-      ctx.shadowBlur = (2 + S.glow * 9 * (.2 + L)) * dpr; ctx.fillStyle = rgba(1); ctx.fill(shape); ctx.restore();
-    }
-    ctx.save(); ctx.clip(shape); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(off, 0, 0, VW, VH);
-    if (L > .01) {
-      ctx.lineWidth = 2.2; ctx.strokeStyle = rgba(Math.min(1, S.rim * L)); ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 3 * dpr; ctx.stroke(shape);
-    }
-    ctx.restore();
-  }
-
-  function loop(now) {
-    var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
-    on += ((hover ? 1 : 0) - on) * (1 - Math.exp(-dt / (hover ? .22 : .45)));   // warm up fast, cool down slower
-    t += dt;
-    var target = voice();
-    level += (target - level) * (1 - Math.exp(-dt / (target > level ? .04 : .18)));
-    soft += (level - soft) * (1 - Math.exp(-dt / S.smooth));
-    field(); draw();
-    if (hover || on > .003) raf = requestAnimationFrame(loop);
-    else { raf = 0; on = 0; field(); draw(); }
-  }
-  function kick() { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } }
-  blob.addEventListener("pointerenter", function () { hover = true; kick(); });
-  blob.addEventListener("pointerleave", function () { hover = false; kick(); });
-  blob.addEventListener("focus", function () { hover = true; kick(); });
-  blob.addEventListener("blur", function () { hover = false; kick(); });
-  field(); draw();
-  // Only swap the still blob for the live canvas once the canvas has actually painted it
-  // (some phones refuse canvas work; the still image then stays).
-  try { if (ctx.getImageData(cv.width >> 1, cv.height >> 1, 1, 1).data[3] > 0) blob.classList.add("live"); } catch (e) {}
-})();
-
-document.querySelectorAll('a.blob[href="#"]').forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
 
 /* Blob size: work out the home page's type scale k for this window, so the blob matches it exactly.
    On the home page k shrinks below 1 when "samirad." no longer fits its columns, or when a case study
