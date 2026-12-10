@@ -111,6 +111,14 @@ img { max-width: 100%; display: block; }
   color: var(--dim); text-decoration: none; transition: color .25s ease;
 }
 .nav a:hover { color: var(--ink); }
+/* "code" isn't ready: on hover or focus the word slides up and "coming soon" slides in from below. Both words
+   share one grid cell, so the link keeps the width of the longer one and nothing beside it moves. */
+.nav .soon { display: inline-grid; overflow: hidden; }
+.nav .soon > span { grid-area: 1 / 1; white-space: nowrap; transition: transform .45s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
+.nav .soon > span + span { transform: translateY(100%); opacity: 0; }
+.nav .soon:is(:hover, :focus-visible) > span:first-child { transform: translateY(-100%); opacity: 0; }
+.nav .soon:is(:hover, :focus-visible) > span + span { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .nav .soon > span { transform: none !important; transition: opacity .2s ease; } }
 /* Blob ends on the last column (16), mirroring the name on column 1. */
 /* Vertically centred on the letters of the name (ink 57–87px in its 56px line), not on the line box. */
 .blob { grid-column: 16 / 17; grid-row: 1; justify-self: end; align-self: start; margin-top: 11px; position: relative; width: 42px; height: 42px; padding: 1.5px 0 1.6px 2.1px; }
@@ -351,7 +359,7 @@ main { position: relative; }
 <div class="site">
 <header class="top">
   <a class="logo" href="#">samirad.</a>
-  <nav class="nav"><a href="#about" aria-expanded="false" aria-controls="about">about</a><a href="#">code</a></nav>
+  <nav class="nav"><a href="#about" aria-expanded="false" aria-controls="about">about</a><a class="soon" href="#" aria-label="code, coming soon"><span aria-hidden="true">code</span><span aria-hidden="true">coming soon</span></a></nav>
   <span class="blob" aria-hidden="true"><img src="img/blob.svg" alt=""></span>
 </header>
 
