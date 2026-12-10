@@ -152,7 +152,16 @@ html.leaving .page { opacity: 0; transform: translateY(-8px); transition: opacit
 
 /* ---------- Reading column ---------- */
 .body { position: relative; padding-top: 16px; padding-bottom: 200px; }   /* + the hero's 16px below the image = 32px to the Timeline row */
-.meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; margin-bottom: 80px; }   /* Collaborators, Timeline, Scope in three equal columns */
+.meta { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 24px; margin-bottom: 80px; }
+/* Same as the other case studies: Collaborators on the left edge, Timeline in the centre, Scope on the right edge. */
+.meta > div:nth-child(2) { grid-column: 2; }
+.meta > div:nth-child(3) { grid-column: 3; justify-self: end; }
+/* Phones: three columns don't fit, so the row wraps: Collaborators and Timeline side by side, Scope below. */
+@media (max-width: 639px) {
+  .meta { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .meta > div:nth-child(2) { grid-column: 2; }
+  .meta > div:nth-child(3) { grid-column: 1; justify-self: start; }
+}
 .meta dt { font-family: var(--f-wide); font-weight: 600; font-stretch: 112%; font-size: 16px; line-height: 25px; letter-spacing: -0.48px; color: var(--dim); margin-bottom: 8px; }
 .meta dd { margin: 0; font-family: var(--f-narrow); font-weight: 600; font-size: 16px; line-height: 25px; letter-spacing: -0.48px; }
 
